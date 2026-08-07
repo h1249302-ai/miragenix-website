@@ -196,6 +196,9 @@
     .section-head h2 { font-size: 26px; }
     .big-num .num { font-size: 32px; }
   }
+  @media print {
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
