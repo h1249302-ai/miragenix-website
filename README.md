@@ -20,5 +20,5 @@
 
 - **中國大陸連線**：github.io 在大陸連線不穩定，北京出差／簡報請使用離線版（HTML+PDF 放平板/筆電）
 - 正式域名（如 petnavi.miracle-bio.com）待公司主機發包後轉移
-- 名稱仍為暫定：平台 MIRANAVI（原 PETNAVI）、公司籌設中（2026/9 成立）
+- 名稱仍為暫定：平台 FurNavi（原 PETNAVI）、公司籌設中（2026/9 成立）
 - 待補素材：Logo、App 截圖、寵物照片、真實聯絡方式（LINE/電話/地址）
