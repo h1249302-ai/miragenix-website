@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="齐碁动药生医（MIRAGENIX）— 建构亚洲领先的宠物再生医疗基础设施与数据平台。MIRANAVI 宠物健康数据平台、AI 临床导航、CDMO／新药三位一体。">
+<title>MIRAGENIX 齐碁动药生医 — 宠物再生医疗基础设施与数据平台</title>
+<style>
+  :root {
+    --navy: #1A2A4A;
+    --navy-2: #24365C;
+    --navy-3: #12203A;
+    --teal: #008A8A;
+    --gold: #D4953A;
+    --gold-soft: #FDF3E3;
+    --cream: #FAF7F2;
+    --ink: #1A1A2E;
+    --muted: #6B7B8D;
+    --border: #E3E8EF;
+    --radius: 12px;
+    --shadow: 0 8px 28px rgba(26, 42, 74, 0.10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Microsoft JhengHei", "Microsoft YaHei", "微软雅黑", "PingFang TC", sans-serif;
+    color: var(--ink); background: #fff; line-height: 1.6; font-size: 16px;
+  }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  header { position: sticky; top: 0; z-index: 50; background: rgba(26,42,74,.96); backdrop-filter: blur(6px); color: #fff; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .nav-brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .nav-brand .logo { font-size: 19px; font-weight: 700; letter-spacing: 1px; }
+  .nav-brand .sub { font-size: 12px; color: #8FA8C8; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { color: #C8DAEE; text-decoration: none; font-size: 14px; }
+  .nav-links a:hover { color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .lang-switch { color: #7FD1D1; text-decoration: none; font-size: 13.5px; border: 1px solid rgba(127,209,209,.4); padding: 4px 12px; border-radius: 20px; }
+  .lang-switch:hover { background: rgba(127,209,209,.12); }
+  .nav-cta { background: var(--gold); color: #fff; text-decoration: none; font-size: 14px; padding: 8px 18px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
+  .nav-cta:hover { background: #C0822F; }
+
+  .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 84px 0 76px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .hero .kicker { display: inline-block; font-size: 13px; letter-spacing: 2px; color: #7FD1D1; border: 1px solid rgba(127,209,209,.35); padding: 4px 14px; border-radius: 20px; margin-bottom: 22px; }
+  .hero h1 { font-size: 42px; line-height: 1.3; font-weight: 700; letter-spacing: 1px; }
+  .hero h1 .accent { color: #7FD1D1; }
+  .hero .sub { margin-top: 18px; font-size: 17px; color: #C8DAEE; max-width: 620px; }
+  .hero .meta { margin-top: 14px; font-size: 13.5px; color: #8FA8C8; }
+  .hero-cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 26px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all .2s; }
+  .btn-primary { background: var(--gold); color: #fff; }
+  .btn-primary:hover { background: #C0822F; transform: translateY(-1px); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,.4); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); }
+
+  .hero-visual { position: relative; height: 380px; }
+  .ring { position: absolute; top: 50%; left: 50%; width: 330px; height: 330px; transform: translate(-50%,-50%); border: 1.5px dashed rgba(127,209,209,.45); border-radius: 50%; }
+  .ring::after { content: ""; position: absolute; inset: 26px; border: 1px solid rgba(127,209,209,.25); border-radius: 50%; }
+  .device { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 260px; background: #fff; color: var(--ink); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.35); padding: 18px 20px; z-index: 2; }
+  .device-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--navy); padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .device-head .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px rgba(0,138,138,.8); }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .bar-row .lbl { width: 52px; flex-shrink: 0; }
+  .bar { flex: 1; height: 8px; background: #EEF1F6; border-radius: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--teal), #4CB8B8); }
+  .device-foot { margin-top: 14px; font-size: 11.5px; color: var(--teal); font-weight: 600; }
+  .paw { position: absolute; bottom: 26px; left: 6%; width: 46px; height: 42px; z-index: 1; opacity: .85; }
+  .paw i { position: absolute; width: 13px; height: 13px; border-radius: 50%; background: var(--gold); }
+  .paw i:nth-child(1) { top: 0; left: 2px; }
+  .paw i:nth-child(2) { top: 0; right: 2px; }
+  .paw i:nth-child(3) { top: 0; left: 50%; transform: translateX(-50%); }
+  .paw i:nth-child(4) { top: 17px; left: 9px; }
+  .paw i:nth-child(5) { top: 14px; left: 50%; transform: translateX(-50%); width: 20px; height: 22px; border-radius: 50% 50% 45% 45%; }
+  .chip { position: absolute; top: 18px; right: 0; background: rgba(127,209,209,.12); border: 1px solid rgba(127,209,209,.4); color: #9FE0E0; font-size: 12px; padding: 6px 14px; border-radius: 20px; z-index: 3; }
+  .chip.gold { top: auto; bottom: 30px; right: 8%; background: rgba(212,149,58,.14); border-color: rgba(212,149,58,.5); color: #F0C88A; }
+  .hero-visual .note { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 11px; color: #6E84A4; }
+
+  .flow { background: var(--cream); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .flow .container { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 20px 24px; flex-wrap: wrap; }
+  .flow-item { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--navy); font-weight: 600; }
+  .flow-item .num { color: var(--teal); font-weight: 700; }
+  .flow-arrow { color: var(--gold); font-size: 18px; }
+
+  section { padding: 84px 0; }
+  .section-head { max-width: 760px; margin-bottom: 48px; }
+  .section-tag { display: inline-block; font-size: 12px; letter-spacing: 2px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+  .section-head h2 { font-size: 32px; color: var(--navy); letter-spacing: .5px; }
+  .section-head p { margin-top: 12px; color: var(--muted); font-size: 16px; }
+
+  .eco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .eco-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 26px; transition: all .2s; }
+  .eco-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .eco-card .ec-num { font-size: 13px; color: var(--gold); font-weight: 700; letter-spacing: 2px; }
+  .eco-card h3 { font-size: 20px; color: var(--navy); margin: 8px 0 10px; }
+  .eco-card p { font-size: 14px; color: var(--muted); }
+  .eco-card ul { margin-top: 12px; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
+  .eco-card li { margin-bottom: 4px; }
+
+  .features { background: var(--cream); }
+  .funnel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+  .funnel-step { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 20px; position: relative; }
+  .funnel-step .step-no { position: absolute; top: -14px; left: 20px; background: var(--teal); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .funnel-step h4 { font-size: 16px; color: var(--navy); margin: 8px 0 6px; }
+  .funnel-step p { font-size: 13px; color: var(--muted); }
+  .tech-strip { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .tech-pill { background: #fff; border: 1px solid var(--border); border-radius: 30px; padding: 8px 20px; font-size: 13.5px; color: var(--navy); }
+  .tech-pill b { color: var(--teal); }
+
+  .aud-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .aud-copy h3 { font-size: 24px; color: var(--navy); margin-bottom: 14px; }
+  .aud-copy p { color: var(--muted); margin-bottom: 16px; }
+  .aud-list { list-style: none; }
+  .aud-list li { padding: 10px 0; border-bottom: 1px dashed var(--border); display: flex; gap: 12px; font-size: 15px; }
+  .aud-list li:last-child { border-bottom: none; }
+  .aud-list .mark { color: var(--teal); font-weight: 700; flex-shrink: 0; }
+  .stat-card { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 20px; }
+  .stat-card .num { font-size: 26px; font-weight: 700; }
+  .stat-card .lbl { font-size: 12.5px; color: #B9D0E8; margin-top: 4px; }
+  .stat-card.gold { background: var(--gold); }
+  .stat-card.gold .lbl { color: #FFF3E0; }
+  .aud-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .owner { background: var(--cream); }
+  .owner-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px; }
+  .owner-img { border: 2px dashed var(--gold); border-radius: var(--radius); background: var(--gold-soft); min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #B98A3E; font-size: 14px; gap: 10px; text-align: center; padding: 20px; }
+  .owner-img .paw-lg { position: relative; width: 64px; height: 56px; }
+  .owner-img .paw-lg i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); opacity: .7; }
+  .owner-img .paw-lg i:nth-child(1) { top: 0; left: 3px; }
+  .owner-img .paw-lg i:nth-child(2) { top: 0; right: 3px; }
+  .owner-img .paw-lg i:nth-child(3) { top: 0; left: 50%; transform: translateX(-50%); }
+  .owner-img .paw-lg i:nth-child(4) { top: 24px; left: 13px; }
+  .owner-img .paw-lg i:nth-child(5) { top: 19px; left: 50%; transform: translateX(-50%); width: 28px; height: 30px; border-radius: 50% 50% 45% 45%; }
+  .owner-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .owner-chip { background: var(--gold-soft); color: #8A6420; border: 1px solid #F0D9AC; border-radius: 24px; padding: 8px 18px; font-size: 13.5px; font-weight: 600; }
+  .owner-chip b { color: var(--gold); }
+
+  .investor { background: var(--navy); color: #fff; }
+  .investor .section-tag { color: #F0C88A; }
+  .investor .section-head h2 { color: #fff; }
+  .investor .section-head p { color: #A9BEDA; }
+  .investor .aud-list li { border-color: rgba(255,255,255,.15); color: #E4ECF8; }
+  .investor .aud-list .mark { color: #F0C88A; }
+  .big-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .big-num { border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); padding: 24px; background: rgba(255,255,255,.04); }
+  .big-num .num { font-size: 40px; font-weight: 700; color: #F0C88A; letter-spacing: .5px; line-height: 1.15; }
+  .big-num .lbl { font-size: 13px; color: #A9BEDA; margin-top: 6px; }
+  .big-num .sub { font-size: 12.5px; color: #7E93B5; margin-top: 4px; }
+
+  .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+  .rm-phase { border-left: 3px solid var(--teal); padding: 14px 18px; background: #fff; border-radius: 0 var(--radius) var(--radius) 0; box-shadow: var(--shadow); }
+  .rm-phase .yr { font-size: 14px; color: var(--teal); font-weight: 700; }
+  .rm-phase .desc { font-size: 14px; color: var(--ink); margin-top: 6px; }
+
+  .cta { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-3) 100%); color: #fff; text-align: center; }
+  .cta h2 { font-size: 30px; }
+  .cta p { color: #B9D0E8; margin: 14px auto 30px; max-width: 560px; }
+  .cta .placeholder { display: inline-block; margin-top: 20px; font-size: 13px; color: #8FA8C8; border: 1px dashed #4A6A92; padding: 8px 20px; border-radius: 20px; }
+
+  footer { background: var(--navy-3); color: #8FA8C8; padding: 32px 0 40px; font-size: 13px; }
+  footer .f-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #2A3D5E; }
+  footer .f-brand { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+  footer .f-note { margin-top: 18px; line-height: 1.8; }
+  footer .f-note b { color: #B9D0E8; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    body { overflow-x: hidden; }
+    .hero { padding: 56px 0; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero h1 { font-size: 30px; }
+    .hero-cta { flex-direction: column; align-items: stretch; }
+    .hero-cta .btn { text-align: center; }
+    .hero-visual { height: 300px; }
+    .ring { width: 280px; height: 280px; }
+    .device { width: 230px; padding: 14px 16px; }
+    .chip { font-size: 11px; padding: 5px 12px; right: 0; }
+    .chip.gold { right: 0; bottom: 26px; }
+    .paw { left: 0; transform: scale(.85); }
+    .nav-links { display: none; }
+    .nav-brand .sub { display: none; }
+    .eco-grid, .funnel, .roadmap { grid-template-columns: 1fr; }
+    .aud-grid { grid-template-columns: 1fr; gap: 28px; }
+    .big-nums { grid-template-columns: 1fr 1fr; }
+    section { padding: 56px 0; }
+    .section-head h2 { font-size: 26px; }
+    .big-num .num { font-size: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="nav-brand">
+      <span class="logo">MIRAGENIX</span>
+      <span class="sub">齐碁动药生医股份有限公司</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">关于公司</a></li>
+      <li><a href="#platform">MIRANAVI 平台</a></li>
+      <li><a href="#clinic">兽医诊所</a></li>
+      <li><a href="#owner">饲主</a></li>
+      <li><a href="#investor">投资伙伴</a></li>
+      <li><a href="#contact">联络我们</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="lang-switch" href="index.html">繁中</a>
+      <a class="nav-cta" href="#contact">联络我们</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="kicker">MIRAGENIX · 齐碁动药生医股份有限公司（筹设中）</span>
+      <h1>建构亚洲领先的宠物再生医疗<br><span class="accent">基础设施与数据平台</span></h1>
+      <p class="sub">以「Device × MIRANAVI 平台 × CDMO／新药」三位一体，连结兽医、饲主与产业生态，让每一次临床决策都有数据支撑。</p>
+      <p class="meta">齐碁生医集团 100% 投资之子公司 · 预计 2026 年 9 月正式成立</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#platform">认识 MIRANAVI 平台</a>
+        <a class="btn btn-ghost" href="#clinic">兽医诊所合作</a>
+        <a class="btn btn-ghost" href="#investor">投资与伙伴</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ring"></div>
+      <div class="device">
+        <div class="device-head"><span class="dot"></span> MIRANAVI 仪表板</div>
+        <div class="bar-row"><span class="lbl">活动量</span><div class="bar"><i style="width:72%"></i></div></div>
+        <div class="bar-row"><span class="lbl">睡眠</span><div class="bar"><i style="width:58%"></i></div></div>
+        <div class="bar-row"><span class="lbl">心率</span><div class="bar"><i style="width:81%"></i></div></div>
+        <div class="device-foot">✓ 个体基准线已建立</div>
+      </div>
+      <div class="chip">AI 临床导航</div>
+      <div class="chip gold">健康护照</div>
+      <div class="paw"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="note">介面示意</div>
+    </div>
+  </div>
+</section>
+
+<div class="flow">
+  <div class="container">
+    <div class="flow-item"><span class="num">01</span> 设备导流</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-item"><span class="num">02</span> 平台收费</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-item"><span class="num">03</span> 数据沉淀</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-item"><span class="num">04</span> 研发转化</div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">ABOUT MIRAGENIX</span>
+      <h2>齐碁动药生医 — 宠物再生医疗的基础设施建构者</h2>
+      <p>齐碁生医集团 100% 投资之子公司，专注宠物再生医疗领域。不投资单一产品，而是投资「制造 → 临床 → 数据 → AI → 新产品」的完整生态系。</p>
+    </div>
+    <div class="eco-grid">
+      <div class="eco-card reveal">
+        <div class="ec-num">01 · DEVICE</div>
+        <h3>智能设备</h3>
+        <p>自有检验与治疗辅助设备，包含智能项圈／吊坠（活动量、睡眠、心率），建立治疗前的个体基准线。</p>
+        <ul><li>治疗前基准线（Baseline）</li><li>健康数据持续采集</li></ul>
+      </div>
+      <div class="eco-card reveal">
+        <div class="ec-num">02 · MIRANAVI</div>
+        <h3>数据平台</h3>
+        <p>企业级宠物健康数据平台：临床登录、绩效追踪与 AI 决策辅助，取代传统主观问卷评分。</p>
+        <ul><li>AI 临床导航系统</li><li>Outcome Registry 治疗结果登录</li><li>15 项客观绩效指标</li></ul>
+      </div>
+      <div class="eco-card reveal">
+        <div class="ec-num">03 · CDMO / 新药</div>
+        <h3>研发转化</h3>
+        <p>数据沉淀反哺再生医疗委托开发制造（CDMO）与新药管线，推升长期价值。</p>
+        <ul><li>MSC、外泌体等再生医疗制品</li><li>GTP 合规实验室</li><li>真实世界证据（RWE）累积</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="platform">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">MIRANAVI PLATFORM</span>
+      <h2>MIRANAVI — 宠物健康数据平台与 AI 临床导航</h2>
+      <p>四阶段的决策辅助漏斗，帮兽医省时间、给饲主安心，让每一次介入时机都有数据依据。</p>
+    </div>
+    <div class="funnel">
+      <div class="funnel-step reveal"><span class="step-no">1</span><h4>症状分流</h4><p>AI 预问诊：饲主端初步数据采集与就诊引导。</p></div>
+      <div class="funnel-step reveal"><span class="step-no">2</span><h4>专科路由</h4><p>协助兽医快速判读生化与影像数据。</p></div>
+      <div class="funnel-step reveal"><span class="step-no">3</span><h4>适应症匹配</h4><p>针对 OA、CKD 等，精准建议介入时机与方案选择。</p></div>
+      <div class="funnel-step reveal"><span class="step-no">4</span><h4>即时优化</h4><p>疗效回馈修正模型（Data Loop），带动精准临床应用。</p></div>
+    </div>
+    <div class="tech-strip">
+      <span class="tech-pill">核心架构 <b>Supabase + Flutter</b></span>
+      <span class="tech-pill"><b>RBAC</b> 严格角色权限</span>
+      <span class="tech-pill"><b>多租户</b> 隔离架构</span>
+      <span class="tech-pill"><b>Outcome Registry</b> 临床登录</span>
+      <span class="tech-pill"><b>健康护照</b> 饲主随身健康纪录</span>
+    </div>
+  </div>
+</section>
+
+<section id="clinic">
+  <div class="container">
+    <div class="aud-grid">
+      <div class="aud-copy reveal">
+        <span class="section-tag">FOR VETERINARY CLINICS</span>
+        <h3>给兽医诊所：加入繁星计划，成为生态伙伴</h3>
+        <p>不卖软体，而是建立生态利益共同体。透过极高转换成本，锁定指标医院长期共赢。</p>
+        <ul class="aud-list">
+          <li><span class="mark">✓</span> 建置成本 15–25 万元／家（含微型实验室与 AI 系统）</li>
+          <li><span class="mark">✓</span> 投资回收期 4–8 个月</li>
+          <li><span class="mark">✓</span> 资料迁移与 GTP 合规审核形成高黏著度（等同 6–12 个月服务费）</li>
+          <li><span class="mark">✓</span> 预估流失率 &lt;10%</li>
+          <li><span class="mark">✓</span> 临床登录、绩效指标、AI 导航一站到位</li>
+        </ul>
+      </div>
+      <div class="aud-stats reveal">
+        <div class="stat-card"><div class="num">15–25万</div><div class="lbl">建置成本／家</div></div>
+        <div class="stat-card gold"><div class="num">4–8 个月</div><div class="lbl">投资回收期</div></div>
+        <div class="stat-card"><div class="num">&lt;10%</div><div class="lbl">预估流失率</div></div>
+        <div class="stat-card"><div class="num">100 家</div><div class="lbl">2029+ 目标网络</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="owner" id="owner">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">FOR PET OWNERS</span>
+      <h2>给饲主：毛孩的健康，一条龙掌握</h2>
+      <p>把设备、就诊与照护纪录串在一起，让你和兽医用同一份数据沟通。</p>
+    </div>
+    <div class="aud-grid">
+      <div class="owner-img reveal">
+        <div class="paw-lg"><i></i><i></i><i></i><i></i><i></i></div>
+        <div>宠物照片／App 画面</div>
+        <div style="font-size:12px;opacity:.75;">素材待补 · 将替换为实际影像</div>
+      </div>
+      <div class="owner-card reveal">
+        <ul class="aud-list">
+          <li><span class="mark">✓</span> 智能项圈持续记录活动量、睡眠与心率趋势</li>
+          <li><span class="mark">✓</span> 就诊前的个体基准线，协助兽医掌握健康变化</li>
+          <li><span class="mark">✓</span> 治疗结果登录与追踪提醒，健康管理不间断</li>
+          <li><span class="mark">✓</span> 与诊所共享数据，沟通更有依据</li>
+        </ul>
+        <div class="owner-chips">
+          <span class="owner-chip">🐾 健康护照</span>
+          <span class="owner-chip">📱 就诊提醒</span>
+          <span class="owner-chip">📈 趋势图表</span>
+          <span class="owner-chip">🏥 诊所共享</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="investor" id="investor">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">FOR INVESTORS & PARTNERS</span>
+      <h2>时间就是护城河</h2>
+      <p>台湾宠物市场中再生医疗渗透率仍低，GTP 合规门槛创造 3–5 年供应侧真空期，先行者优势明确。</p>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-copy reveal">
+        <ul class="aud-list">
+          <li><span class="mark">TAM</span> 80 亿元（台湾全体动物医疗支出）</li>
+          <li><span class="mark">SAM</span> 12 亿元（有意愿尝试再生医疗的高端客群）</li>
+          <li><span class="mark">SOM</span> 2–4 亿元（基于种子医院 100 家策略）</li>
+          <li><span class="mark">RWE</span> 1,000 例先行者红利；12,000 例达 IND 加速器门槛（省 40–60% 临床试验成本）</li>
+          <li><span class="mark">授权</span> 未来高毛利（90%+）国际授权之核心资产</li>
+          <li><span class="mark">母公司</span> 齐碁生医 MSC 衰弱症新药已于 2026/6 取得美国 FDA IND（台美双报，一期临床启动）</li>
+        </ul>
+      </div>
+      <div class="big-nums reveal">
+        <div class="big-num"><div class="num">80亿</div><div class="lbl">TAM 台湾市场</div><div class="sub">全体动物医疗支出</div></div>
+        <div class="big-num"><div class="num">12,000</div><div class="lbl">RWE 护城河门槛（例）</div><div class="sub">IND 加速器</div></div>
+        <div class="big-num"><div class="num">3–5 年</div><div class="lbl">供应侧真空期</div><div class="sub">GTP 合规门槛</div></div>
+        <div class="big-num"><div class="num">FDA IND</div><div class="lbl">母公司 2026/6 取得</div><div class="sub">人用 MSC 新药 · 台美双报</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">STAR PROGRAM</span>
+      <h2>繁星计划：从 10 家到 100 家的扩张蓝图</h2>
+    </div>
+    <div class="roadmap">
+      <div class="rm-phase reveal"><div class="yr">2026 · Phase 1</div><div class="desc">10 家指标教学医院</div></div>
+      <div class="rm-phase reveal"><div class="yr">2027 · Phase 2</div><div class="desc">30 家（AI 系统正式上线）</div></div>
+      <div class="rm-phase reveal"><div class="yr">2028 · Phase 3</div><div class="desc">50 家（累积 12,000 例）</div></div>
+      <div class="rm-phase reveal"><div class="yr">2029+ · Phase 4</div><div class="desc">100 家（辐射全亚洲）</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container">
+    <h2>准备好一起建构宠物健康数据基础设施了吗？</h2>
+    <p>无论你是兽医诊所、饲主，还是产业伙伴，都欢迎与我们聊聊。</p>
+    <a class="btn btn-primary" href="mailto:contact@miracle-bio.com">联络 MIRAGENIX</a>
+    <div class="placeholder">LINE／电话／地址：素材待补</div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="f-top">
+      <span class="f-brand">MIRAGENIX <span style="font-weight:400;font-size:12px;color:#8FA8C8;">齐碁动药生医股份有限公司（筹设中）</span></span>
+      <span>MIRANAVI 宠物健康数据平台</span>
+    </div>
+    <div class="f-note">
+      <b>法规说明：</b>本网站资讯仅供产业沟通与动物健康管理参考，不涉及医疗效能宣称。相关临床应用均须由兽医师专业评估。<br>
+      © 2026 MIRAGENIX 齐碁动药生医股份有限公司（筹设中）· 本网站为预先建置版本，内容将持续更新。
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
